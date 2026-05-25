@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Root & Rise wellness supplements: clean vitamins, daily essentials, and plant-based support."
+    />
+    <title>Root & Rise | Vitamins and Wellness Supplements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js?v=stripe-supliful-1" defer></script>
+  </head>
+  <body>
+    <div class="announcement-bar">
+      <p>Free shipping on orders over $60 <span>Certified clean ingredients</span></p>
+    </div>
+
+    <header class="site-header">
+      <button class="brand" id="admin-access" type="button" aria-label="Open administrator sign in">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-name">Root <em>&</em> Rise</span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#">Shop</a>
+        <a href="#products">Supplements</a>
+        <a href="#values">Our Story</a>
+        <a href="#values">Learn</a>
+      </nav>
+      <div class="header-actions">
+        <button class="customer-welcome" id="customer-welcome" type="button" hidden></button>
+        <button class="check-in-button" id="check-in-button" type="button">Check In</button>
+        <button class="check-out-button" id="check-out-button" type="button">Check Out</button>
+        <button class="icon-action" type="button" aria-label="Search products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.7-4.7m2-5.1a7.1 7.1 0 1 1-14.2 0 7.1 7.1 0 0 1 14.2 0Z"/></svg>
+        </button>
+        <button class="icon-action" type="button" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0m12-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+        </button>
+        <button class="icon-action cart-button" id="cart-button" type="button" aria-label="Shopping cart, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V6a5 5 0 0 1 10 0v2M4.5 8h15l-1 13h-13l-1-13Z"/></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Elevate your well-being</p>
+          <h1 id="hero-title">Nourish Your<br />Body. <span>Thrive</span><br />Every Day.</h1>
+          <p class="hero-description">
+            Science-backed supplements crafted from nature's finest
+            ingredients. Feel the difference in every capsule.
+          </p>
+          <a class="primary-action" href="#products">Shop supplements <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="leaf leaf-one"></div>
+          <div class="leaf leaf-two"></div>
+          <div class="hero-bottle">
+            <div class="bottle-lid"></div>
+            <div class="bottle-body">
+              <div class="bottle-pills bottle-pills-top">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="bottle-label">
+                <span class="label-logo"></span>
+                <b>Daily Essential<br />Multi</b>
+                <small>Vitamins + Minerals</small>
+                <i>60 capsules</i>
+              </div>
+              <div class="bottle-pills bottle-pills-bottom">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="capsule capsule-a"></div>
+          <div class="capsule capsule-b"></div>
+          <div class="capsule capsule-c"></div>
+        </div>
+      </section>
+
+      <section class="values" id="values" aria-label="Our commitments">
+        <article>
+          <span class="value-icon plant"></span>
+          <div><h2>Clean Ingredients</h2><p>No fillers, no compromises</p></div>
+        </article>
+        <article>
+          <span class="value-icon flask"></span>
+          <div><h2>Third-Party Tested</h2><p>Purity you can trust</p></div>
+        </article>
+        <article>
+          <span class="value-icon heart"></span>
+          <div><h2>Made with Care</h2><p>Thoughtfully formulated</p></div>
+        </article>
+        <article>
+          <span class="value-icon box"></span>
+          <div><h2>Free Shipping</h2><p>On orders over $60</p></div>
+        </article>
+      </section>
+
+      <section class="catalog" id="products" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">Shop by wellness goal</p>
+            <h2 id="catalog-title">Daily essentials for every routine</h2>
+          </div>
+          <p class="results" id="results" aria-live="polite"></p>
+        </div>
+        <div class="filter-bar" role="toolbar" aria-label="Filter supplements by category">
+          <button class="filter active" type="button" data-category="all">All Products</button>
+          <button class="filter" type="button" data-category="vitamins">Vitamins</button>
+          <button class="filter" type="button" data-category="minerals">Minerals</button>
+          <button class="filter" type="button" data-category="herbal">Herbal</button>
+          <button class="filter" type="button" data-category="protein">Protein</button>
+          <button class="filter" type="button" data-category="probiotics">Probiotics</button>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><span>Root & Rise</span> Daily wellness, rooted in nature.</p>
+      <p>Supplements are not intended to diagnose, treat, cure, or prevent disease.</p>
+    </footer>
+
+    <div class="cart-overlay" id="cart-overlay" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow">Your wellness routine</p>
+          <h2 id="cart-title">Shopping Cart</h2>
+        </div>
+        <button class="close-cart" id="close-cart" type="button" aria-label="Close shopping cart">&times;</button>
+      </div>
+
+      <div class="cart-empty" id="cart-empty">
+        <p>Your cart is empty.</p>
+        <span>Choose a daily essential to begin your order.</span>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="cart-summary" id="cart-summary" hidden>
+        <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+        <div><span>Shipping</span><strong id="shipping">$0.00</strong></div>
+        <div class="cart-total"><span>Total</span><strong id="total">$0.00</strong></div>
+        <p class="shipping-note" id="shipping-note"></p>
+        <button class="checkout-toggle" id="checkout-toggle" type="button">Continue to checkout</button>
+      </div>
+
+      <form class="checkout-form" id="checkout-form" hidden>
+        <h3>Checkout details</h3>
+        <p class="prefill-note" id="prefill-note" hidden>Your checked-in customer details have been added below.</p>
+        <div class="checkout-grid">
+          <label>
+            Full name
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label class="full-field">
+            Phone number
+            <input type="tel" name="phone" required autocomplete="tel" />
+          </label>
+          <label class="full-field">
+            Shipping address
+            <input type="text" name="address" required autocomplete="street-address" />
+          </label>
+          <label>
+            City
+            <input type="text" name="city" required autocomplete="address-level2" />
+          </label>
+          <label>
+            State
+            <input type="text" name="state" required autocomplete="address-level1" />
+          </label>
+          <label>
+            ZIP code
+            <input type="text" name="zip" required autocomplete="postal-code" inputmode="numeric" />
+          </label>
+        </div>
+        <p class="payment-note">Payment is securely processed by Stripe. Fulfillment begins only after confirmed payment.</p>
+        <button class="place-order" type="submit">Continue to secure payment</button>
+      </form>
+
+      <div class="order-success" id="order-success" hidden aria-live="polite">
+        <span class="success-mark">&#10003;</span>
+        <h3>Order received</h3>
+        <p id="confirmation-text"></p>
+        <button class="continue-shopping" id="continue-shopping" type="button">Continue shopping</button>
+      </div>
+    </aside>
+
+    <div class="check-in-overlay" id="check-in-overlay" hidden></div>
+    <section class="check-in-modal" id="check-in-modal" role="dialog" aria-modal="true" aria-labelledby="check-in-title" aria-hidden="true">
+      <div class="check-in-header">
+        <div>
+          <p class="eyebrow">Welcome to Root & Rise</p>
+          <h2 id="check-in-title">Customer Check In</h2>
+          <p>Provide your details for a faster, smoother checkout.</p>
+        </div>
+        <button class="close-cart" id="close-check-in" type="button" aria-label="Close customer check in">&times;</button>
+      </div>
+      <form class="check-in-form" id="check-in-form">
+        <fieldset>
+          <legend>Contact details</legend>
+          <div class="profile-grid">
+            <label class="wide-field email-lookup">
+              Email address
+              <input type="email" name="customerEmail" required autocomplete="email" />
+              <span class="lookup-status" id="lookup-status" aria-live="polite"></span>
+            </label>
+            <label class="wide-field">
+              Full name
+              <input type="text" name="customerName" required autocomplete="name" />
+            </label>
+            <label class="wide-field">
+              Phone number
+              <input type="tel" name="customerPhone" required autocomplete="tel" />
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Home address</legend>
+          <div class="profile-grid">
+            <label class="wide-field">
+              Street address
+              <input type="text" name="homeAddress" required autocomplete="street-address" />
+            </label>
+            <label>
+              City
+              <input type="text" name="homeCity" required autocomplete="address-level2" />
+            </label>
+            <label>
+              State
+              <input type="text" name="homeState" required autocomplete="address-level1" />
+            </label>
+            <label>
+              ZIP code
+              <input type="text" name="homeZip" required autocomplete="postal-code" inputmode="numeric" />
+            </label>
+          </div>
+        </fieldset>
+        <label class="billing-toggle">
+          <input id="billing-different" type="checkbox" name="billingDifferent" />
+          My billing address is different from my home address
+        </label>
+        <fieldset class="billing-fields" id="billing-fields" hidden>
+          <legend>Billing address</legend>
+          <div class="profile-grid">
+            <label class="wide-field">
+              Street address
+              <input type="text" name="billingAddress" autocomplete="billing street-address" />
+            </label>
+            <label>
+              City
+              <input type="text" name="billingCity" autocomplete="billing address-level2" />
+            </label>
+            <label>
+              State
+              <input type="text" name="billingState" autocomplete="billing address-level1" />
+            </label>
+            <label>
+              ZIP code
+              <input type="text" name="billingZip" autocomplete="billing postal-code" inputmode="numeric" />
+            </label>
+          </div>
+        </fieldset>
+        <button class="save-profile" type="submit">Save customer details</button>
+      </form>
+      <div class="check-in-success" id="check-in-success" hidden aria-live="polite">
+        <span class="success-mark">&#10003;</span>
+        <h3>You're checked in</h3>
+        <p id="check-in-message"></p>
+        <button class="continue-shopping" id="close-success" type="button">Start shopping</button>
+      </div>
+    </section>
+
+    <div class="account-overlay" id="account-overlay" hidden></div>
+    <section class="account-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title" aria-hidden="true">
+      <div class="account-header">
+        <div>
+          <p class="eyebrow">Customer account</p>
+          <h2 id="account-title">Your Orders</h2>
+          <p id="account-subtitle"></p>
+        </div>
+        <button class="close-cart" id="close-account" type="button" aria-label="Close order history">&times;</button>
+      </div>
+      <div class="order-history" id="order-history"></div>
+    </section>
+
+    <div class="admin-overlay" id="admin-overlay" hidden></div>
+    <section class="admin-login-modal" id="admin-login-modal" role="dialog" aria-modal="true" aria-labelledby="admin-login-title" aria-hidden="true">
+      <div class="admin-modal-header">
+        <div>
+          <p class="eyebrow">Store administration</p>
+          <h2 id="admin-login-title">Administrator Check In</h2>
+          <p>Sign in to manage orders and administrators.</p>
+        </div>
+        <button class="close-cart" id="close-admin-login" type="button" aria-label="Close administrator sign in">&times;</button>
+      </div>
+      <form class="admin-login-form" id="admin-login-form">
+        <label>
+          Email address
+          <input type="email" name="email" required autocomplete="username" />
+        </label>
+        <label>
+          Name
+          <input type="text" name="name" required autocomplete="name" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required minlength="8" autocomplete="current-password" />
+        </label>
+        <p class="admin-bootstrap-note">Initial administrator setup password: <strong>admin1234</strong></p>
+        <p class="admin-error" id="admin-login-error" hidden></p>
+        <button class="save-profile" type="submit">Open dashboard</button>
+      </form>
+    </section>
+
+    <section class="admin-dashboard" id="admin-dashboard" role="dialog" aria-modal="true" aria-labelledby="dashboard-title" aria-hidden="true">
+      <div class="dashboard-header">
+        <div>
+          <p class="eyebrow">Administrator dashboard</p>
+          <h2 id="dashboard-title">Store Management</h2>
+          <p id="admin-welcome"></p>
+        </div>
+        <button class="close-cart" id="close-dashboard" type="button" aria-label="Close administrator dashboard">&times;</button>
+      </div>
+      <div class="dashboard-tabs" role="tablist" aria-label="Administrator sections">
+        <button class="dashboard-tab active" type="button" data-panel="orders">Orders</button>
+        <button class="dashboard-tab" type="button" data-panel="administrators">Administrators</button>
+        <button class="dashboard-tab" type="button" data-panel="integrations">Integrations</button>
+      </div>
+      <section class="dashboard-panel active" id="admin-orders-panel">
+        <div class="admin-orders" id="admin-orders"></div>
+      </section>
+      <section class="dashboard-panel" id="admin-administrators-panel">
+        <form class="add-admin-form" id="add-admin-form">
+          <h3>Add Administrator</h3>
+          <div class="admin-form-grid">
+            <label>Name<input type="text" name="name" required /></label>
+            <label>Email<input type="email" name="email" required /></label>
+            <label>Password<input type="password" name="password" required minlength="8" /></label>
+          </div>
+          <p class="admin-error" id="add-admin-error" hidden></p>
+          <button class="save-profile" type="submit">Add administrator</button>
+        </form>
+        <div class="administrator-list" id="administrator-list"></div>
+      </section>
+      <section class="dashboard-panel" id="admin-integrations-panel">
+        <div class="integration-readiness" id="integration-readiness"></div>
+        <div class="integration-products" id="integration-products"></div>
+      </section>
+    </section>
+  </body>
+</html>

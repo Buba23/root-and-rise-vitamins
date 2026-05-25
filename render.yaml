@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: root-and-rise-vitamins
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.3
+      - key: WELLNESS_DB_PATH
+        value: /var/data/wellness_store.db
+      - key: STORE_BASE_URL
+        value: https://vitamins.bestproducts4u.net
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: SHOPIFY_STORE_DOMAIN
+        sync: false
+      - key: SHOPIFY_ADMIN_ACCESS_TOKEN
+        sync: false
+      - key: SHOPIFY_API_VERSION
+        value: 2025-07
+    disk:
+      name: wellness-data
+      mountPath: /var/data
+      sizeGB: 1
